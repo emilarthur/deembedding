@@ -1,0 +1,82 @@
+\section{Error Model}
+
+Raw S-parameters from a VNA measurement or a simulation are \bd{not the intrinsic properties of the DUT}. Typically, they are the response of; DUT + Cables + connectors + imperfections etc.
+
+An error model can be used to describe the intrinsic system and not necessarily an error per say. An error model is based on a system’s signal flow graph that can accurately describe interactions of transmissions and reflections by breaking the system up. We use these error models to then create a two-port network that describes the actual thing of interest.
+
+Basically, we let an S-parameter matrix equal an error matrix. 
+\begin{equation}
+    [S]=[E]
+\end{equation}
+
+Based on the error matrix we can solve for the error terms and backwards generate a set of S-parameters.
+
+The accuracy depends on the model fidelity and its accuracy and trueness to the real thing. Typically, in literature for VNA calibration multiple error models exist like 6-term, 8-term, 12-term and even 16-term depending on the complexity of the device. In this work we will focus on an error model describing a 2x-Thru.
+
+The 2x-Thru Error model consists of two cascaded fixture networks. Essentially, these fixtures can consist of anything. In most cases it is going to be a connector and a piece of transmission line:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/fixture_blocks.png}
+    \caption{(a), Fixture-DUT-Fixture Structure. (b), Fixture-Fixture structure.}
+    \label{fig:fixture_blocks}
+\end{figure}
+
+The transmission coefficient of the interconnect of a 2x-Thru naturally is 1 since they are simply connected as the piece of transmission line it is. The signal flow graph is sown in \Cref{fig:sfg_error_model} notice that for a proper SFG $a_0$ connects to $b_1$ as $a$ is an input and $b$ is an output:
+
+
+% trim={Venstre Bund Højre Top}
+\begin{figure}[H]
+    \centering
+    % \includegraphics[trim={0cm 0cm 0cm 0cm},clip,width=1\textwidth]{}
+    \caption{(a), Fixture-DUT-Fixture Structure. (b), Fixture-Fixture structure.}
+    \label{fig:sfg_error_model}
+\end{figure}
+
+Using signal flow graph methods, we will now derive the S-parameters of this 2x-Thru starting with the input reflection coefficient ($S_{11}$) from \Cref{eq:s_parameters} repeated here:
+\begin{equation*}
+S_{11}=\frac{b_1}{a_1}\bigg|_{a_2=0}
+\end{equation*}
+To make $a_1=0$ would require that nothing is transmitted nor reflected, hence everything leaving through $e_{10}^2$ is absorbed by $b_1$ and since nothing is reflected nothing is “generated” by $a_1$ hence $e_{10}^2$, $e_{01}^2$ and $e_{00}^2$  does not contribute to the $S_{11}$ measurement. The signal flow graph is simplified for the 2x-Thru input reflection coefficient:
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics[width=0.6\textwidth]{images/fixture_blocks.png}
+    \caption{Steps for derivation of input reflection coefficient of a two-port.}
+    \label{fig:sfg_error_model_derivation}
+\end{figure}
+
+From this signal flow graph, 2 paths from $a_0$ to $b_0$ are identified. There is a direct path plus the signal reflected at $b_x$. The input reflection coefficient is then:
+
+\begin{equation}
+    S_{11}=e_{00}^1+\frac{e_{01}^1}{1-e_{11}^1 e_{11}^2}e_{11}^2 e_{10}^1 
+\end{equation}
+Assuming $e_{01}^1$ and $e_{10}^1$ are equivalent, it simplifies to:
+
+\begin{equation}
+    S_{11}=e_{00}^1+\dfrac{\left(e_{10}^1\right)^2 e_{11}^2}{1-e_{11}^1 e_{11}^2}
+\end{equation}
+Due to symmetry, $S_{22}$ is then defined as
+
+\begin{equation}
+    S_{22}=e_{00}^2+\dfrac{\left(e_{10}^2\right)^2 e_{11}^1}{1-e_{11}^1 e_{11}^2}
+\end{equation}
+
+To determine the transfer coefficient ($S_{21}$) from port 1 ($a_0$) to port 2 ($b_2$) the S-parameters are defined as:
+\begin{equation}
+    S_{21}=\frac{b_2}{a_1}\bigg|_{a_2=0}
+\end{equation}
+Thus, $a_1$ is zero and $b_0$ is not reflecting (matched).
+
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics[width=0.6\textwidth]{images/fixture_blocks.png}
+    \caption{Steps for derivation of input reflection coefficient of a two-port.}
+    \label{fig:sfg_error_model_derivation}
+\end{figure}
+
+Clearly, the forward transmission coefficient pops right out the diagram:
+\begin{equation}
+    S_{21}=\frac{e_{01}^1 e_{10}^1}{1-e_{11}^1 e_{11}^2}
+\end{equation}

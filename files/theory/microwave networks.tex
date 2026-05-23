@@ -1,0 +1,87 @@
+\section{Microwave Networks}
+In the case of de-embedding, we are interested in the S-parameters of the fixture, which can be measured using a Vector Network Analyzer (VNA). The S-parameters can then be converted to T-parameters for de-embedding purposes.
+\subsection{S-parameters}
+
+\begin{equation}
+    \begin{bmatrix}
+        b_1 \\
+        b_2
+    \end{bmatrix}=
+    \begin{bmatrix}
+        S_{11} & S_{12} \\
+        S_{21} & S_{22}
+    \end{bmatrix}
+    \cdot
+    \begin{bmatrix}
+        a_1 \\
+        a_2
+    \end{bmatrix}
+\end{equation}
+
+where $a_1$ and $a_2$ are the incident waves at ports 1 and 2, respectively, and $b_1$ and $b_2$ are the reflected waves at ports 1 and 2, respectively. By terminating the incident waves at ports 1 and 2 respectively (i.e., setting $a_2=0$ and $a_1=0$), we can define the S-parameters as follows:
+
+\begin{equation}\label{eq:s_parameters}
+S_{11}=\frac{b_1}{a_1}\bigg|_{a_2=0}, \quad S_{12}=\frac{b_1}{a_2}\bigg|_{a_1=0}, \quad S_{21}=\frac{b_2}{a_1}\bigg|_{a_2=0}, \quad S_{22}=\frac{b_2}{a_2}\bigg|_{a_1=0}    
+\end{equation}
+
+where $S_{11}$ is the \kursiv{input reflection coefficient}, $S_{12}$ is the \kursiv{reverse transmission coefficient}, $S_{21}$ is the \kursiv{forward transmission coefficient}, and $S_{22}$ is the \kursiv{output reflection coefficient}.
+
+
+\subsection{T-parameters}
+Based on \cite{Agilent1364} a conversion from S-parameters to T-parameters is given:
+\delimitershortfall=0pt
+\begin{equation}
+[T]=
+    \begin{bmatrix}
+        T_{11} & T_{12}\\[1ex]
+        T_{21} & T_{22}
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        -\dfrac{S_{11} S_{22}-S_{12}S_{21}}{S_{21}} & \dfrac{S_{11}}{S_{21}}\\[2ex]
+        -\dfrac{S_{22}}{S_{21}} &   \dfrac{1}{S_{21}}
+    \end{bmatrix}
+\end{equation}
+Likewise, T-parameters to S-parameters are defined:
+\begin{equation}
+        [S]=
+    \begin{bmatrix}
+        S_{11} & S_{12}\\[1ex]
+        S_{21} & S_{22}
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        \dfrac{T_{12}}{T_{22}} & \dfrac{T_{11} T_{22} - T_{12} T_{21}}{T_{22}}\\[2ex]
+        \dfrac{1}{T_{22}} &   -\dfrac{T_{21}}{T_{22}}
+    \end{bmatrix}
+\end{equation}
+
+
+% \subsection{Z-parameter}
+
+% \subsection{Y-parameters}
+
+% \subsection{ABCD-parameters}
+% The ABCD-parameters, also known as the transmission parameters, are defined as follows:
+% \begin{equation}
+%     \begin{bmatrix}
+%         V_1 \\
+%         I_1
+%     \end{bmatrix}=
+%     \begin{bmatrix}
+%         A & B \\
+%         C & D
+%     \end{bmatrix}
+%     \cdot
+%     \begin{bmatrix}
+%         V_2 \\
+%         I_2
+%     \end{bmatrix}
+% \end{equation}
+
+% where $V_1$ and $I_1$ are the voltage and current at port 1, respectively, and $V_2$ and $I_2$ are the voltage and current at port 2, respectively. The ABCD-parameters can be related to the S-parameters as follows \cite{Pozar}:
+% \begin{align*}
+%     A &= \frac{(1+S_{11})(1-S_{22})+S_{12}S_{21}}{2S_{21}}, \quad B=\frac{Z_0((1+S_{11})(1+S_{22})-S_{12}S_{21})}{2S_{21}}, \\
+%     C &= \frac{(1-S_{11})(1-S_{22})-S_{12}S_{21}}{2Z_0S_{21}}, \quad D=\frac{(1-S_{11})(1+S_{22})+S_{12}S_{21}}{2S_{21}}
+% \end{align*}
+% \todo{Verify equations}

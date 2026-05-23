@@ -1,0 +1,24 @@
+\section{De-embedding Principles}
+
+Any matrix multiplied by its inverse yields the identity matrix:
+\begin{equation}
+[M]\cdot[M]^{-1}=\begin{bmatrix}
+    1 & 0 \\
+    0 & 1
+\end{bmatrix}=
+[I_n]
+\end{equation}
+where $[I_n]$ is the identity matrix of size $n\times n$.
+Convert fixture model S-parameters to T-parameters:
+\begin{equation}
+[T_{measured}]=[T_A]\cdot[T_{DUT}]\cdot[T_B]
+\end{equation}
+Remove fixtures:
+\begin{equation}
+[T_A]^{-1}\cdot[T_{measured}]\cdot[T_B]^{-1}
+\end{equation}
+Inserting:
+\begin{equation}
+[T_{DUT}]=[T_A]^{-1}\cdot[T_A]\cdot[T_{DUT}]\cdot[T_B]\cdot[T_B]^{-1}
+\end{equation}
+Note that with T-parameters, the order of multiplication must be correct as they are cascaded in the order of the signal flow.

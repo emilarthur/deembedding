@@ -1,0 +1,23 @@
+\section{Signal Flow Graphs}
+
+\kursiv{Signal flow graphs} (SFG) provide a way to represent \bd{transmitted} and \bd{reflected} waves. It consists of nodes and branches \cite{Pozar}:
+
+\bd{Nodes}: Each port of a network has a node for a transmitted wave/entering the port ($a_1$) and reflected wave/leaving the port ($b_1$).
+
+\bd{Branches}: Directed path between two nodes. Every branch has an associated scattering parameter or reflection coefficient.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/sfg_two_port.png}
+    \caption{The signal flow graph representation of a two-port network. (a) Definition of incident and reflected waves at each port. (b) The corresponding signal flow graph with nodes and branches.}
+    \label{fig:two_port_sfg}
+\end{figure}
+
+\subsection{Decomposition Rules}
+To manipulate signal flow graphs, 4 decomposition rules are presented:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/sfg_decomp.png}
+    \caption{Decomposition rules. (a) Series rule. (b) Parallel rule. (c) Self-loop rule. (d) Splitting rule}
+    \label{fig:sfg_decomp}
+\end{figure}

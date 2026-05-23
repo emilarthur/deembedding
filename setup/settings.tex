@@ -1,0 +1,150 @@
+% Personal Commands
+%\newcommand*\conj[1]{\overline{#1}}
+\newcommand*\conj[1]{{#1^*}}
+%\newcommand*\conj[1]{{#1}^*}
+\newcommand*\mean[1]{\bar{#1}}
+\newcommand*\univec[1]{\hat{#1}}
+\newcommand{\bd}{\textbf}
+\newcommand{\kursiv}{\textit}
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+
+\newcommand*\imag[0]{\mathrm{Im}}
+\newcommand*\real[0]{\mathrm{Re}}
+
+% Line spread
+% \linespread{1.2} % Linjeafstand
+\raggedbottom % suppress vertical justification, allowing natural spacing without forcing content to spread across pages.
+
+% Font
+\setmainfont{Arial}
+\titleformat{\part}[display]{\bfseries\huge \centering}{\bfseries\Huge \thepart}{1em}{\thispagestyle{empty}}{}
+\titleformat{\chapter}{\bfseries\huge}{\thechapter}{1em}{\raggedright}
+\titleformat{\section}{\bfseries\Large}{\thesection}{1em}{\raggedright}
+\titleformat{\subsection}{\bfseries\large}{\thesubsection}{1em}{\raggedright}
+\titleformat{\subsubsection}{\bfseries\normalsize}{\thesubsubsection}{1em}{\raggedright}
+\newcommand\TitleFont[1]{{\bfseries #1}}
+\newcommand\titlefont[1]{{#1}}
+
+\fancypagestyle{main}{% All normal pages
+    \fancyhead{}
+    \fancyfoot{}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyfoot[LE,RO]{\footnotesize \thepage}
+    \fancyfoot[RE,LO]{\footnotesize \projecttitle} % - \rightmark
+    \fancyhfoffset[E,O]{0pt}
+}
+\fancypagestyle{plain}{% Chapter pages
+    \fancyhead{}
+    \fancyfoot{}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyfoot[LE,RO]{\footnotesize \thepage}
+    \fancyfoot[RE,LO]{\footnotesize \projecttitle} % - \leftmark
+    \fancyhfoffset[E,O]{0pt}
+}
+
+% For the back page: cleartoleftpage
+\newcommand*\cleartoleftpage{%
+  \clearpage
+  \ifodd\value{page}\hbox{}\newpage\fi
+}
+
+% --- Clickable links og referencer ---
+\hypersetup{
+    pdfauthor={\name},
+    pdftitle={\projecttitle},
+    pdfsubject={\projectsubtitle},
+    pdfdisplaydoctitle,
+    bookmarksnumbered=true,
+    bookmarksopen,
+    breaklinks,
+    linktoc=all,
+    plainpages=false,
+    unicode=true,
+    colorlinks=false,
+    hidelinks,                        % Do not show boxes or coloured links.
+}
+
+\urlstyle{same}
+
+% Color
+\definecolor{bg_color}{gray}{0.95}
+\definecolor{gray}{rgb}{0.88,0.88,0.88}
+\definecolor{codeColor}{gray}{0.97}
+
+% Source code
+% \lstset{frame=tb,
+%     language=Python,
+%     aboveskip=4mm,
+%     belowskip=4mm,
+%     showstringspaces=false,
+%     columns=flexible,
+%     basicstyle=\footnotesize\ttfamily,
+%     numbers=none, %left
+%     backgroundcolor=\color{bg_color},
+%     numberstyle=\scriptsize\color{Gray},
+%     morekeywords={float, int, None, np.ndarray, bool, self, as},
+%     keywordstyle=\color{RoyalBlue},
+%     commentstyle=\color{Green},
+%     stringstyle=\color{Orange},
+%     rulecolor=\color{Black},
+%     frame=tblr,
+%     frameround={0}{0}{0}{0}, %{t}{t}{t}{t},
+%     framexleftmargin=0mm, % adjust the margin of the frame
+%     xleftmargin=1.2mm, % adjust the margin of the code
+%     xrightmargin=1.2mm, % adjust the margin of the code
+%     numbersep=5mm, % adjust the distance between the line numbers and the code
+%     breaklines=true,
+%     breakatwhitespace=true,
+%     tabsize=4
+% }
+
+
+\lstset{
+    basicstyle=\footnotesize\ttfamily,% the size of the fonts that are used for the code
+    commentstyle=\color{Green},       % comment style
+    keywordstyle=\color{RoyalBlue}, % keyword style
+    numberstyle=\sffamily\tiny\color{black}, % the style that is used for the line-numbers
+    stringstyle=\color{purple},       % string literal style
+    rulecolor=\color{black},           % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+    backgroundcolor=\color{bg_color},
+    aboveskip=4mm,
+    % belowskip=4mm,
+    breakatwhitespace=false,          % sets if automatic breaks should only happen at whitespace
+    breaklines=true,                  % sets automatic line breaking
+    captionpos=b,                     % sets the caption-position to bottom
+    deletekeywords={},                % if you want to delete keywords from the given language
+    escapeinside={\%*}{*)},           % if you want to add LaTeX within your code
+    frame=single,                     % adds a frame around the code
+    xleftmargin=4pt, 
+    morekeywords={*,...},             % if you want to add more keywords to the set
+    numbers=left,                     % where to put the line-numbers; possible values are (none, left, right)
+    numbersep=10pt,                   % how far the line-numbers are from the code
+    showspaces=false,                 % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
+    showstringspaces=false,           % underline spaces within strings only
+    showtabs=false,                   % show tabs within strings adding particular underscores
+    stepnumber=1,                     % the step between two line-numbers. If it's 1, each line will be numbered
+    tabsize=4,                        % sets default tabsize to 2 spaces
+    title=\lstname,                   % show the filename of files included with \lstinputlisting; also try caption instead of title
+}
+
+\setminted{fontsize=\small}
+\usemintedstyle{tango}
+
+% Signature field
+\newlength{\myl}
+\newcommand{\namesigdatehrule}[1]{\par\tikz \draw [black, densely dotted, very thick] (0.04,0) -- (#1,0);\par}
+\newcommand{\namesigdate}[2][]{%
+\settowidth{\myl}{#2}
+\setlength{\myl}{\myl+10pt}
+\begin{minipage}{\myl}%
+\begin{center}
+    #2  % Insert name from the command eg. \namesigdate{\authorname}
+    \vspace{1.5cm} % Spacing between name and signature line 
+    \namesigdatehrule{\myl}\smallskip % Signature line and a small skip
+    \small \textit{Signature} % Text under the signature line "Signature"
+    \vspace{1.0cm} % Spacing between "Signature" and the date line
+    \namesigdatehrule{\myl}\smallskip % Date line and a small skip
+    \small \textit{Date} % Text under date line "Date" 
+\end{center}
+\end{minipage}
+}

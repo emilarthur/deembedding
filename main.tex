@@ -1,0 +1,43 @@
+\documentclass[a4paper,twoside,11pt]{report}
+
+\input{setup/statics}
+\input{setup/preamble}
+\input{setup/settings}
+
+\begin{document}
+
+\pagenumbering{roman}
+\input{frontmatter/frontpage}
+
+\newgeometry{top=2.81cm, bottom=2.75cm, outer=2.5cm, inner=3.5cm}
+\pagestyle{empty}
+\cleardoublepage 
+
+\input{frontmatter/copyright}
+\clearpage
+\input{frontmatter/content}
+\clearpage
+
+\pagestyle{main}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{files/introduction/introduction}
+\chapter{Theory}
+\input{files/theory/microwave networks}
+\input{files/theory/deembedding}
+\input{files/theory/signal flow graphs}
+\input{files/theory/error model}
+
+\clearpage
+
+% --- Bibliography ---
+\cleardoublepage 
+\printbibliography[heading=bibintoc,title={References}]
+\cleardoublepage
+
+% --- Appendix ---
+\appendix
+\chapter{Appendix}\label{app:}
+
+\end{document}

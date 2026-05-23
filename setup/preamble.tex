@@ -1,0 +1,51 @@
+% Font
+\usepackage{fontspec} % Package for custom fonts
+
+% Page Style
+\usepackage[]{geometry} % Package for changing page margins (before fancyhdr) 
+\usepackage{fancyhdr} % Package to change header and footer
+
+\usepackage{parskip}        % Package to tweak paragraph skipping (instead of indents a small skip is added after every paragraph)ved linjeskift
+\usepackage{titlesec}
+\usepackage{tikz}           % Package for drawing
+\usepackage[dvipsnames]{xcolor}                 % \color{x} sets the x colour for the current block of text
+
+\usepackage{amsmath}        % For aligning equations among other
+\usepackage{siunitx} % \SI{10}{m} -> \si{m}
+\usepackage{listings} % Package for inserting code, (before cleveref)
+\usepackage{minted}
+
+\PassOptionsToPackage{hyphens}{url} % Ability to line break urls at hyphens
+\usepackage{hyperref}       % Package for cross referencing (also loads url package)
+\usepackage{cleveref} % improved cross referencing, \Cref{}
+
+% Language
+\usepackage[english]{babel} % Sprog
+
+\usepackage{caption}        % better captions
+\usepackage{subcaption}     % for subfigures
+\usepackage{csquotes}       % For biblatex with babel
+
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex} % Package for bibliography (citing)
+\bibliography{bibliography.bib}
+
+\usepackage{tabularx} % for ability to adjust column spacing in tabular better
+\usepackage{booktabs} % for better tables
+\usepackage{float} % floating figures in correct places, [H]
+\usepackage{calc}           % Adds ability for latex to calculate (3pt+2pt) 
+
+
+\usepackage{multido}
+\newcommand{\cmd}{-x-}
+\newcommand{\Repeat}{\multido{}}
+
+\usepackage{verbatim}
+
+% Referencing
+
+
+
+
+% -- To do notes (kommentarer) --
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage{todonotes} %\missingfigure{DAS output} -> \todo{} \listoftodos

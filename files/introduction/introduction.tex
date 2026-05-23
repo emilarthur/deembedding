@@ -1,0 +1,16 @@
+\chapter{Introduction}
+\section{Scope}
+This document outlines relevant sections of IEEE Standard for Electrical Characterization of Printed Circuit Board and Related Interconnects at Frequencies up to 50 GHz \cite{IEE370} that may play an important role in future single-ended fixture design at Oticon.
+
+Currently, a typical structure used for source-pull and load-pull measurements of various components consists of a pigtail connection that has been carefully characterized by experienced colleagues to enable proper port extension.
+A common drawback of this method is the limited accuracy of the pigtail model and the deviation between the measured pigtail and the actual pigtail used during testing. When soldering a pigtail to the output of a device, the engineer must also create a suitable return path, which often differs from the characterized setup and may introduce additional uncertainty compared to the original pigtail measurement.
+
+The IEEE standard provides classifications of test fixtures, defined as the signal paths from the component under test to the VNA calibration reference plane. Part of this document will compare different fixture implementations in order to estimate the potential benefits of using 2x-Thru de-embedding structures.
+
+\section{Purpose}
+Our load pull system requires an S-parameter file describing the fixture to mathematically remove it from the measurement. 
+
+The level of accuracy is directly proportional to the quality and trueness of the fixture model. 2x-Thru measurements show better results than previously presented works for TRL de-embedding etc.
+
+This guide explains 2x-Thru de-embedding from a theoretical to a practical point of view. We will demonstrate with an actual example and simplify the process so these methods can be used for future processes in the laboratory.
+Furthermore, this guide presents material from external sources that should be reviewed for in depth descriptions, as this work tries to be short and straight to the point.
